@@ -1,0 +1,132 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "At Port Echo, café doors open at 06:30. The first ferry leaves at 07:10 from Pier 4. Tickets go on sale at 06:30."
+          },
+          {
+            "functionCall": {
+              "name": "read_board",
+              "args": {}
+            }
+          },
+          {
+            "text": "⛴️ 旅客须知 · The upper deck is closed today. Bikes travel free on the last sailing. 🛟 Life jackets are under every seat."
+          }
+        ]
+      },
+      "groundingMetadata": {
+        "groundingChunks": [
+          {
+            "web": {
+              "title": "Port Echo · Timetable",
+              "uri": "https://example.org/timetable"
+            }
+          },
+          {
+            "retrievedContext": {
+              "title": "Pier guide · July",
+              "uri": "https://example.org/guide"
+            }
+          },
+          {
+            "web": {
+              "title": "On board · Rider handbook",
+              "uri": "https://example.org/rider"
+            }
+          }
+        ],
+        "groundingSupports": [
+          {
+            "segment": {
+              "startIndex": 45,
+              "endIndex": 72,
+              "text": "first ferry leaves at 07:10"
+            },
+            "groundingChunkIndices": [
+              0
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 67,
+              "endIndex": 84,
+              "text": "07:10 from Pier 4"
+            },
+            "groundingChunkIndices": [
+              0,
+              1
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 108,
+              "endIndex": 113,
+              "text": "06:30"
+            },
+            "groundingChunkIndices": [
+              1
+            ]
+          },
+          {
+            "segment": {
+              "partIndex": 2,
+              "startIndex": 23,
+              "endIndex": 54,
+              "text": "The upper deck is closed today."
+            },
+            "groundingChunkIndices": [
+              1
+            ]
+          },
+          {
+            "segment": {
+              "partIndex": 2,
+              "startIndex": 99,
+              "endIndex": 133,
+              "text": "Life jackets are under every seat."
+            },
+            "groundingChunkIndices": [
+              2
+            ]
+          },
+          {
+            "segment": {
+              "partIndex": 2,
+              "startIndex": 8,
+              "endIndex": 19,
+              "text": "旅客须知"
+            },
+            "groundingChunkIndices": [
+              1
+            ]
+          },
+          {
+            "segment": {
+              "partIndex": 2,
+              "startIndex": 55,
+              "endIndex": 72,
+              "text": "Bikes travel free"
+            },
+            "groundingChunkIndices": [
+              12
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 14,
+              "endIndex": 30,
+              "text": "café doors close"
+            },
+            "groundingChunkIndices": [
+              1
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

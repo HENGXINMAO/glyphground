@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Glyphground · Citation inspector</title>
+    <style>
+      {{reader.css}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <div class="brand"><i aria-hidden="true"></i>Glyphground</div>
+        <span class="eyebrow">Citation inspector</span>
+        <button id="download">Export JSON ↓</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="mast">
+        <h1>Answer map</h1>
+        <div class="stats" id="stats"></div>
+      </div>
+      <noscript>Enable JavaScript to inspect this local report.</noscript>
+      <div class="grid">
+        <div class="page">
+          <section>
+            <div class="sectionTitle">
+              <h2>Response</h2>
+              <div class="legend">
+                <span>Linked</span><span>Overlap</span><span>Selected</span>
+              </div>
+            </div>
+            <div id="answer"></div>
+            <p class="tip" id="tip">
+              Select highlighted text to inspect a citation. Select an overlap
+              again to cycle through its citations.
+            </p>
+          </section>
+          <section id="inspection" aria-live="polite">
+            <div class="sectionTitle">
+              <h2 id="name">Position</h2>
+              <span class="eyebrow" id="part"></span>
+            </div>
+            <div id="issues"></div>
+            <div id="coords"></div>
+            <div id="compare"></div>
+            <div id="sources"></div>
+          </section>
+        </div>
+        <aside>
+          <div class="sectionTitle">
+            <h2>Supports</h2>
+            <button id="clear" hidden>Clear filters</button>
+          </div>
+          <div id="filters">
+            <button data-filter="all">All</button
+            ><button data-filter="kept">Kept</button
+            ><button data-filter="rejected">Rejected</button>
+          </div>
+          <label for="source" class="eyebrow">Source</label
+          ><select id="source"></select>
+          <div class="jumps">
+            <button id="locate">Find in text</button
+            ><button id="position">View position</button>
+          </div>
+          <div id="rows"></div>
+        </aside>
+      </div>
+      <footer>
+        Offsets are local to each original part, with an exclusive end. A linked
+        segment passes structural checks only. Verify the claim against the
+        source.
+      </footer>
+    </main>
+    <script type="application/json" id="report">
+      {{report}}
+    </script>
+    <script>
+      {{reader.js}}
+    </script>
+  </body>
+</html>
